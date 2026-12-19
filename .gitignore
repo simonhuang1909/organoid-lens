@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+data/
+runs/
+weights/
+*.pt
+*.pth
+*.onnx
+*.joblib
+*.parquet
+
+# Système
+.DS_Store
+.env
