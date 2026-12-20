@@ -4,9 +4,9 @@
 [![Model Weights](https://img.shields.io/badge/Hugging%20Face-Weights-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/simonhuang1909/organoid-lens-weights)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 
-**Organoid-Lens** is a CPU-deployable computer vision pipeline and web application for brightfield organoid instance segmentation, quantitative morphometrics, and cross-laboratory quality control (QC) triage.
+**Organoid-Lens** is a CPU-deployable computer vision pipeline and web application designed to automate quality-control (QC) screening of brightfield organoid cultures. Given a standard brightfield or phase-contrast microscopy image, the tool locates and segments every organoid, extracts interpretable physical measurements, and triages each instance into one of three actionable states: **Healthy**, **At-Risk**, or **Uncertain** (automatically flagged for human review when model confidence falls below a configurable threshold). Researchers can use the bundled cerebral organoid classifier out of the box or adapt the triage head to their own microscope, organ type, or assay in seconds using a handful of labeled images.
 
-Automated analysis of brightfield organoid cultures typically faces a trade-off between interpretability and domain robustness. Classical morphometric descriptors (size, intensity, shape) are physically meaningful but degrade sharply when moving between microscopes due to uncalibrated magnification and illumination shifts. Conversely, end-to-end deep classifiers act as black boxes and require substantial relabeling for each new imaging setup. Organoid-Lens addresses this gap by decoupling multi-organ segmentation, explicit physical measurement, and frozen foundation-model representation learning into a lightweight, modular workflow.
+Automated brightfield QC typically faces a trade-off between interpretability and cross-laboratory robustness. Classical morphometric descriptors (size, intensity, shape) are physically meaningful but degrade sharply across microscopes due to uncalibrated magnification and illumination shifts, whereas end-to-end deep classifiers act as black boxes and require extensive relabeling for each new setup. Organoid-Lens resolves this tension by decoupling multi-organ segmentation, explicit physical measurement, and frozen foundation-model representation learning into a lightweight, modular workflow.
 
 ---
 
@@ -134,6 +134,7 @@ The multi-organ segmentation subset was sourced from the **OrgLine** benchmark c
 | **Intestine** | OrgaQuant | Kassis et al. (2019) | [osf.io/etz8r](https://osf.io/etz8r) |
 | **Intestine** | OrgaSegment | Lefferts et al. (2024) | [doi:10.5281/zenodo.10278229](https://doi.org/10.5281/zenodo.10278229) |
 | **Intestine** | Tellu | Domènech-Moreno et al. (2023) | [doi:10.5281/zenodo.6768583](https://doi.org/10.5281/zenodo.6768583) |
+| **Lung*** | DeepLUMEN | Abdul et al. (2021) | [osf.io/g2a7r](https://osf.io/g2a7r/) |
 | **Colon** | OrgaExtractor | Park et al. (2023) | [github.com/tpark16/orgaextractor](https://github.com/tpark16/orgaextractor) |
 | **PDAC** | OrganoID | Matthews et al. (2022) | [osf.io/xmes4](https://osf.io/xmes4/) |
 | **PDAC** | OrganoidNet | Ferreira et al. (2025) | [zenodo.org/records/10643410](https://zenodo.org/records/10643410) |
