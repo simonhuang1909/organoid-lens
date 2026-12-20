@@ -134,7 +134,7 @@ The multi-organ segmentation subset was sourced from the **OrgLine** benchmark c
 | **Intestine** | OrgaQuant | Kassis et al. (2019) | [osf.io/etz8r](https://osf.io/etz8r) |
 | **Intestine** | OrgaSegment | Lefferts et al. (2024) | [doi:10.5281/zenodo.10278229](https://doi.org/10.5281/zenodo.10278229) |
 | **Intestine** | Tellu | Domènech-Moreno et al. (2023) | [doi:10.5281/zenodo.6768583](https://doi.org/10.5281/zenodo.6768583) |
-| **Lung*** | DeepLUMEN | Abdul et al. (2021) | [osf.io/g2a7r](https://osf.io/g2a7r/) |
+| **Lung** | DeepLUMEN | Abdul et al. (2021) | [osf.io/g2a7r](https://osf.io/g2a7r/) |
 | **Colon** | OrgaExtractor | Park et al. (2023) | [github.com/tpark16/orgaextractor](https://github.com/tpark16/orgaextractor) |
 | **PDAC** | OrganoID | Matthews et al. (2022) | [osf.io/xmes4](https://osf.io/xmes4/) |
 | **PDAC** | OrganoidNet | Ferreira et al. (2025) | [zenodo.org/records/10643410](https://zenodo.org/records/10643410) |
