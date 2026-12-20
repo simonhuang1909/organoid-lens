@@ -826,7 +826,7 @@ def main() -> None:
         st.divider()
         st.subheader("Datasets & Model Credits")
         st.markdown(
-            "The multi-organ `YOLOv8n-seg` model was trained on the **OrgLine** segmentation subset "
+            "The multi-organ `YOLOv8n-seg` model was trained on the [**OrgLine**](https://zenodo.org/records/16355179) segmentation subset "
             "(Brain, Colon, Intestine, PDAC), and the cross-lab QC benchmark uses **Brain Organoid Cross-Lab**. "
             "Pre-trained backbones: **Ultralytics YOLOv8** and **Meta AI DINOv2-small** (via `timm`)."
         )
