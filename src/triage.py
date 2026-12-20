@@ -13,6 +13,10 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+import copy
+from scipy.optimize import minimize
+from scipy.special import expit
+
 DEFAULT_CLASS_NAMES: dict[int, str] = {
     0: "At-Risk",
     1: "Healthy",
@@ -99,6 +103,71 @@ class OrganoidTriageClassifier:
         if metadata:
             self.metadata.update(metadata)
         return self
+
+    def adapt(
+        self,
+        X_new: np.ndarray,
+        y_new: np.ndarray,
+        c_reg: float = 0.5,
+        confidence_threshold: float | None = None,
+        class_names: dict[int, str] | None = None,
+        metadata: dict | None = None,
+    ) -> "OrganoidTriageClassifier":
+        """Few-shot domain adaptation via L2-SP weight transfer around pre-trained weights.
+
+        Keeps the pre-trained StandardScaler frozen and optimizes logistic regression
+        with penalty 0.5 * ||w - w0||^2 + c_reg * weighted_bce(X_new, y_new).
+        Returns a new classifier instance without mutating self.
+        """
+        X_arr = np.asarray(X_new, dtype=np.float64)
+        y_arr = np.asarray(y_new, dtype=np.float64)
+        if X_arr.ndim != 2 or len(np.unique(y_arr)) < 2:
+            raise ValueError("Adaptation requires a 2D feature matrix with at least 2 classes.")
+
+        adapted = copy.deepcopy(self)
+        scaler = adapted.pipeline.steps[0][1]
+        lr = adapted.pipeline.steps[-1][1]
+
+        Z = scaler.transform(X_arr)
+        w0 = lr.coef_[0].astype(np.float64).copy()
+        b0 = float(lr.intercept_[0])
+
+        # Balanced class weights (matches class_weight="balanced")
+        n_total = len(y_arr)
+        n_pos = float(np.sum(y_arr == 1))
+        n_neg = float(n_total - n_pos)
+        sample_w = np.where(y_arr == 1, n_total / (2.0 * n_pos), n_total / (2.0 * n_neg))
+
+        def objective_and_grad(theta: np.ndarray) -> tuple[float, np.ndarray]:
+            w = theta[:-1]
+            b = theta[-1]
+            logits = Z @ w + b
+
+            # Numerically stable binary cross-entropy: log(1 + exp(logits)) - y * logits
+            bce = np.sum(sample_w * (np.logaddexp(0.0, logits) - y_arr * logits))
+            diff_w = w - w0
+            loss = 0.5 * float(np.dot(diff_w, diff_w)) + c_reg * float(bce)
+
+            probs = expit(logits)
+            err = sample_w * (probs - y_arr)
+            grad_w = diff_w + c_reg * (Z.T @ err)
+            grad_b = c_reg * float(np.sum(err))
+            return loss, np.append(grad_w, grad_b)
+
+        theta0 = np.append(w0, b0)
+        res = minimize(objective_and_grad, theta0, method="L-BFGS-B", jac=True)
+
+        lr.coef_ = res.x[:-1].reshape(1, -1)
+        lr.intercept_ = np.array([res.x[-1]])
+
+        if confidence_threshold is not None:
+            adapted.confidence_threshold = confidence_threshold
+        if class_names is not None:
+            adapted.class_names = dict(class_names)
+        if metadata:
+            adapted.metadata = {**adapted.metadata, **metadata}
+
+        return adapted
 
     def predict_proba(self, features: np.ndarray) -> np.ndarray:
         """Return class probabilities of shape (N, num_classes)."""
