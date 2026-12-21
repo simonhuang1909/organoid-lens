@@ -3,6 +3,7 @@
 [![Live App](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://organoid-lens.streamlit.app/)
 [![Model Weights](https://img.shields.io/badge/Hugging%20Face-Weights-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/simonhuang1909/organoid-lens-weights)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Organoid-Lens** is a CPU-deployable computer vision pipeline and web application designed to automate quality-control (QC) screening of brightfield organoid cultures. Given a standard brightfield or phase-contrast microscopy image, the tool locates and segments every organoid, extracts interpretable physical measurements, and triages each instance into one of three actionable states: **Healthy**, **At-Risk**, or **Uncertain** (automatically flagged for human review when model confidence falls below a configurable threshold). Researchers can use the bundled cerebral organoid classifier out of the box or adapt the triage head to their own microscope, organ type, or assay in seconds using a handful of labeled images.
 
@@ -153,7 +154,9 @@ The multi-organ segmentation subset was sourced from the **OrgLine** benchmark c
 | **Intestine** | OrgaQuant | Kassis et al. (2019) | [osf.io/etz8r](https://osf.io/etz8r) |
 | **Intestine** | OrgaSegment | Lefferts et al. (2024) | [doi:10.5281/zenodo.10278229](https://doi.org/10.5281/zenodo.10278229) |
 | **Intestine** | Tellu | Domènech-Moreno et al. (2023) | [doi:10.5281/zenodo.6768583](https://doi.org/10.5281/zenodo.6768583) |
-| **Lung** | DeepLUMEN | Abdul et al. (2021) | [osf.io/g2a7r](https://osf.io/g2a7r/) |
+| **Lung*** | DeepLUMEN | Abdul et al. (2021) | [osf.io/g2a7r](https://osf.io/g2a7r/) |
 | **Colon** | OrgaExtractor | Park et al. (2023) | [github.com/tpark16/orgaextractor](https://github.com/tpark16/orgaextractor) |
 | **PDAC** | OrganoID | Matthews et al. (2022) | [osf.io/xmes4](https://osf.io/xmes4/) |
 | **PDAC** | OrganoidNet | Ferreira et al. (2025) | [zenodo.org/records/10643410](https://zenodo.org/records/10643410) |
+
+*Included in OrgLine (detection annotations without instance masks; not used during YOLOv8n-seg mask training).
