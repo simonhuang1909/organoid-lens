@@ -8,6 +8,19 @@
 
 Automated brightfield QC typically faces a trade-off between interpretability and cross-laboratory robustness. Classical morphometric descriptors (size, intensity, shape) are physically meaningful but degrade sharply across microscopes due to uncalibrated magnification and illumination shifts, whereas end-to-end deep classifiers act as black boxes and require extensive relabeling for each new setup. Organoid-Lens resolves this tension by decoupling multi-organ segmentation, explicit physical measurement, and frozen foundation-model representation learning into a lightweight, modular workflow.
 
+<table>
+  <tr>
+    <td width="46%" align="center" valign="middle">
+      <img src="assets/figures/web_figure1.JPG" alt="Organoid-Lens dashboard header and batch triage summary" width="100%">
+      <br><sub><b>Dashboard &amp; Batch Summary</b> — 90 detected (22 Healthy, 35 At-Risk, 33 Uncertain)</sub>
+    </td>
+    <td width="54%" align="center" valign="middle">
+      <img src="assets/figures/web_figure2.JPG" alt="Multi-organoid YOLOv8n-seg contours and 3-state QC triage overlay" width="100%">
+      <br><sub><b>Segmentation &amp; 3-State QC Overlay</b> — Original brightfield vs. YOLOv8n-seg contours</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## Pipeline Architecture
@@ -62,6 +75,12 @@ Because `DINOv2-small` alone achieves the highest zero-shot robustness on uncali
 ## Web Application
 
 The deployed Streamlit interface ([organoid-lens.streamlit.app](https://organoid-lens.streamlit.app/)) is organized into three modules. **Analyze & Explain** runs segmentation, 3-state QC triage, dense-field contour visualization with inspected-organoid highlighting, DINOv2 spatial relevance overlays, and CSV export of all 12 physical biomarkers. **Few-Shot Adaptation** lets researchers calibrate the default Brain head via L2-SP weight transfer or train a new head from scratch on CPU in seconds, with persistent `.joblib` export and reload from the sidebar. **Benchmark & Scope** documents the cross-lab protocol, evaluation curves, and biological scope limitations.
+
+<p align="center">
+  <img src="assets/figures/web_figure3.JPG" alt="Organoid inspector showing cropped instance, DINOv2 spatial relevance map, triage probabilities, and OpenCV biomarkers" width="90%">
+  <br>
+  <em><b>Organoid Inspector &amp; Explainability:</b> individual crop, DINOv2 spatial relevance map, 3-state triage probabilities, and OpenCV physical biomarkers.</em>
+</p>
 
 ---
 
