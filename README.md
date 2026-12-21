@@ -89,7 +89,7 @@ The deployed Streamlit interface ([organoid-lens.streamlit.app](https://organoid
 Clone the repository and install the CPU-optimized dependencies in a virtual environment (Python 3.11 or 3.12 recommended):
 
 ```bash
-git clone [https://github.com/simonhuang1909/organoid-lens.git](https://github.com/simonhuang1909/organoid-lens.git)
+git clone https://github.com/simonhuang1909/organoid-lens.git
 cd organoid-lens
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
