@@ -159,4 +159,4 @@ The multi-organ segmentation subset was sourced from the **OrgLine** benchmark c
 | **PDAC** | OrganoID | Matthews et al. (2022) | [osf.io/xmes4](https://osf.io/xmes4/) |
 | **PDAC** | OrganoidNet | Ferreira et al. (2025) | [zenodo.org/records/10643410](https://zenodo.org/records/10643410) |
 
-*Included in OrgLine (detection annotations without instance masks; not used during YOLOv8n-seg mask training).
+*Included in OrgLine (detection annotations without instance masks; not used during `YOLOv8n-seg` mask training).
